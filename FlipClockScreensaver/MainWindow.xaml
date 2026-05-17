@@ -1,0 +1,48 @@
+<Window x:Class="FlipClockScreensaver.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:FlipClockScreensaver"
+        mc:Ignorable="d"
+        Title="FlipClockScreensaver"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        Background="Black"
+        ShowInTaskbar="False"
+        Topmost="True"
+        Loaded="OnLoaded"
+        Closing="OnClosing">
+    <Grid x:Name="RootGrid">
+        <Image x:Name="BackgroundImage"
+               Stretch="Uniform"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Center"
+               Visibility="Collapsed" />
+
+        <Viewbox Stretch="Uniform" MaxWidth="1200" MaxHeight="600" Visibility="Visible" x:Name="ClockHost">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <local:FlipDigit x:Name="DigitHourTens" Digit="0" />
+                <local:FlipDigit x:Name="DigitHourOnes" Digit="0" Margin="8,0,0,0" />
+                <TextBlock Text=":"
+                           FontFamily="Consolas"
+                           FontWeight="Bold"
+                           FontSize="160"
+                           Foreground="#FFB0B0B0"
+                           Margin="16,0,16,0"
+                           VerticalAlignment="Center" />
+                <local:FlipDigit x:Name="DigitMinuteTens" Digit="0" />
+                <local:FlipDigit x:Name="DigitMinuteOnes" Digit="0" Margin="8,0,0,0" />
+            </StackPanel>
+        </Viewbox>
+
+        <TextBlock x:Name="HintText"
+                   Text="Add JPG or PNG files to your images folder."
+                   Foreground="#66FFFFFF"
+                   FontSize="22"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Bottom"
+                   Margin="0,0,0,48"
+                   Visibility="Collapsed" />
+    </Grid>
+</Window>

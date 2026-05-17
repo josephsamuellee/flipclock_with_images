@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>FlipClockScreensaver</AssemblyName>
+    <RootNamespace>FlipClockScreensaver</RootNamespace>
+    <Version>1.0.0</Version>
+    <Description>Flip clock screensaver with rotating images from a folder</Description>
+  </PropertyGroup>
+
+  <Target Name="EmitScr" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath)" DestinationFiles="$(TargetDir)FlipClockScreensaver.scr" SkipUnchangedFiles="true" />
+  </Target>
+</Project>
