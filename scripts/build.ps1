@@ -34,13 +34,24 @@ if ($SkipInstaller) {
     return
 }
 
-$iscc = Get-Command "iscc.exe" -ErrorAction SilentlyContinue
+$iscc = (Get-Command "iscc.exe" -ErrorAction SilentlyContinue).Source
 if (-not $iscc) {
-    $iscc = Get-Command "ISCC.exe" -ErrorAction SilentlyContinue
+    $iscc = (Get-Command "ISCC.exe" -ErrorAction SilentlyContinue).Source
+}
+if (-not $iscc) {
+    $innoCandidates = @()
+    if (${env:ProgramFiles(x86)}) {
+        $innoCandidates += Join-Path ${env:ProgramFiles(x86)} "Inno Setup 6\ISCC.exe"
+    }
+    if ($env:ProgramFiles) {
+        $innoCandidates += Join-Path $env:ProgramFiles "Inno Setup 6\ISCC.exe"
+    }
+
+    $iscc = $innoCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
 }
 
 if ($iscc) {
-    & $iscc.Source $installerScript
+    & $iscc $installerScript
     Write-Host "Installer written to installer\Output"
 }
 else {
