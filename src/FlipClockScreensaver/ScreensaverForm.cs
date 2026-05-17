@@ -31,6 +31,7 @@ internal sealed class ScreensaverForm : Form
     private string _previousTime;
     private Image? _currentImage;
     private Point? _mouseBaseline;
+    private bool _cursorHidden;
 
     public ScreensaverForm(Rectangle bounds, bool isPreview)
     {
@@ -44,7 +45,7 @@ internal sealed class ScreensaverForm : Form
 
         Bounds = bounds;
         BackColor = Color.Black;
-        Cursor = isPreview ? Cursors.Default : Cursors.None;
+        Cursor = Cursors.Default;
         DoubleBuffered = true;
         FormBorderStyle = FormBorderStyle.None;
         KeyPreview = true;
@@ -68,6 +69,17 @@ internal sealed class ScreensaverForm : Form
     }
 
     public event EventHandler? ExitRequested;
+
+    protected override void OnShown(EventArgs e)
+    {
+        base.OnShown(e);
+
+        if (!_isPreview && !_cursorHidden)
+        {
+            Cursor.Hide();
+            _cursorHidden = true;
+        }
+    }
 
     protected override void OnPaint(PaintEventArgs e)
     {
@@ -133,6 +145,12 @@ internal sealed class ScreensaverForm : Form
         _timer.Tick -= OnTimerTick;
         _currentImage?.Dispose();
         _currentImage = null;
+
+        if (_cursorHidden)
+        {
+            Cursor.Show();
+            _cursorHidden = false;
+        }
 
         base.OnFormClosed(e);
     }
